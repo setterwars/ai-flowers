@@ -1,0 +1,61 @@
+@font-face{font-family:Script;src:url(fonts/great-vibes-latin-ext.woff2);unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Script;src:url(fonts/great-vibes-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Script;src:url(fonts/great-vibes-cyrillic-ext.woff2);unicode-range:U+0460-052F;font-display:swap}
+@font-face{font-family:Script;src:url(fonts/great-vibes-cyrillic.woff2);unicode-range:U+0400-045F;font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/cormorant-garamond-latin-ext.woff2);unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/cormorant-garamond-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/cormorant-garamond-cyrillic-ext.woff2);unicode-range:U+0460-052F;font-display:swap}
+@font-face{font-family:Poem;src:url(fonts/cormorant-garamond-cyrillic.woff2);unicode-range:U+0400-045F;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/manrope-latin-ext.woff2);unicode-range:U+0100-024F;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/manrope-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/manrope-cyrillic-ext.woff2);unicode-range:U+0460-052F;font-display:swap}
+@font-face{font-family:Sans;src:url(fonts/manrope-cyrillic.woff2);unicode-range:U+0400-045F;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#9e2536;background:#fff8ee;font-family:Sans,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.085;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+header,nav,button,.brand,.caption{display:flex;align-items:center}
+header{position:absolute;inset:0 0 auto;justify-content:space-between;padding:28px 4vw;z-index:1}
+.brand{font:32px Script;gap:8px}
+.brand svg{width:32px;transform:rotate(-12deg);color:#e33c46}
+nav{gap:10px}
+button{color:inherit;background:transparent;border:1px solid #9e253655;border-radius:28px;cursor:pointer;height:44px;padding:0 18px;font:14px Sans;gap:9px;justify-content:center}
+button:hover,button[aria-pressed=true]{background:#fce4dd}
+#sound{width:44px;padding:0}
+button svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.on,[aria-pressed=true] .off{display:none}
+[aria-pressed=true] .on{display:block}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 0;text-align:center;gap:1.5svh}
+h1{font:normal min(11svh,17vw,120px)/1.13 Script;margin:0;color:#b22739}
+.caption{justify-content:center;gap:16px;font-size:12px;letter-spacing:.26em;text-transform:uppercase}
+.caption:before,.caption:after{content:'';height:1px;width:42px;background:#d89787}
+#art{width:min(99vw,74svh,860px);overflow:visible}
+blockquote{font:clamp(18px,2.7svh,29px)/1.22 Poem,Georgia;margin:0 0 14px;color:#672a2b}
+a{color:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.15em;text-decoration:none}
+a:hover{text-decoration:underline}
+b{margin:0 8px;color:#d9a14f}
+.grow{animation:bloom .85s cubic-bezier(.2,.8,.25,1.14) backwards}
+@keyframes bloom{from{opacity:0;transform:translateY(50px) scale(.15) rotate(-35deg)}}
+footer{animation:appear 1s 2s backwards}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:850px){
+ header{padding:18px 5vw;position:relative}
+ main{min-height:calc(100svh - 80px);padding:12px 0 30px;gap:3svh}
+ .brand{font-size:28px}
+ .brand svg{width:27px}
+ .caption{font-size:10px}
+ #art{width:min(100%,69svh)}
+ footer{padding:0 4vw}
+ blockquote{font-size:clamp(16px,4.4vw,23px);text-wrap:balance}
+ a{font-size:10px}
+}
+@media(max-width:520px){button span{display:none}button{width:44px;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.flower{cursor:pointer;transition:transform .25s}
+.flower:hover,.flower:focus-visible{transform:scale(1.05)}
+.intro{max-width:100%}
+h1{white-space:nowrap;width:max-content;position:relative;left:50%;translate:-50%}
+main{overflow:clip}
+@media(max-width:520px){blockquote{max-width:300px;margin-inline:auto;font-size:18px}}
+
+.mobile{display:none}
+@media(max-width:520px){.mobile{display:inline}}
